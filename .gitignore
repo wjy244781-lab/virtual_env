@@ -1,0 +1,19 @@
+/build/
+/build-*/
+/cmake-build-*/
+/.idea/
+__pycache__/
+*.pyc
+/.pytest_cache/
+
+/output/
+/work/
+/map.png
+/view.png
+*.pcd
+
+# Keep the input used by scripts/costmap_to_scene.py.
+/map/**
+!/map/map/
+!/map/map/cost_map/
+!/map/map/cost_map/optimize_costmap.json

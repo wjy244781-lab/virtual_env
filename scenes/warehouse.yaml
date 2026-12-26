@@ -1,0 +1,24 @@
+# 仓库净尺寸 32 m × 20 m，墙高 4 m。地面 z=0，内墙 x=±16、y=±10。
+# 中央通道 |y| < 2.5 和 |x| < 2 保持空旷，原有物体的 object_id 顺序不变。
+objects:
+  - {name: floor, type: box, xyz: [0,0,-0.1], size: [32.4,20.4,0.2], color: [0.39,0.45,0.53], reflectivity: 0.25}
+  - {name: north, type: box, xyz: [0,10.1,2], size: [32.4,0.2,4], color: &wall [0.73,0.81,0.88]}
+  - {name: south, type: box, xyz: [0,-10.1,2], size: [32.4,0.2,4], color: *wall}
+  - {name: east, type: box, xyz: [16.1,0,2], size: [0.2,20,4], color: *wall}
+  - {name: west, type: box, xyz: [-16.1,0,2], size: [0.2,20,4], color: *wall}
+
+  # 沿四周放置货物，保留不同高度、朝向和遮挡关系。
+  - {name: A1, type: box, xyz: [-13,7.6,1.2], size: [3.4,2.4,2.4], color: &wood [0.84,0.61,0.36]}
+  - {name: A2, type: box, xyz: [-13.5,4.6,0.85], size: [2.4,2.6,1.7], color: *wood}
+  - {name: B1, type: box, xyz: [7.4,7.4,0.9], size: [3.8,2.5,1.8], color: *wood}
+  - {name: B2, type: box, xyz: [11.4,7.4,1.4], size: [3.6,2.5,2.8], color: *wood}
+  - {name: B3, type: box, xyz: [12.1,4.4,0.8], size: [2.2,2.6,1.6], color: *wood}
+  - {name: C1, type: box, xyz: [12.5,-6.6,1.1], size: [3.6,3,2.2], color: *wood}
+  - {name: C2, type: box, xyz: [9.2,-7.2,0.75], size: [2.4,1.8,1.5], color: *wood}
+  - {name: D1, type: box, xyz: [-6.5,-7.4,0.9], size: [3,2.2,1.8], rpy_deg: [0,0,12], color: *wood}
+  - {name: post1, type: box, xyz: [-11,-4.5,2], size: [1.2,1.2,4], color: &post [0.29,0.57,0.68], reflectivity: 0.85}
+  - {name: post2, type: box, xyz: [-6.5,4.5,2], size: [1.2,1.2,4], color: *post}
+  - {name: post3, type: cylinder, xyz: [5.5,-4,2], radius: 0.65, height: 4, color: *post}
+  - {name: post4, type: cylinder, xyz: [5.5,4,2], radius: 0.65, height: 4, color: *post}
+  - {name: A3, type: box, xyz: [-4.2,8.1,0.7], size: [3.2,1.8,1.4], color: *wood}
+  - {name: D2, type: box, xyz: [-13.5,-7.8,1.2], size: [2.8,2.5,2.4], color: *wood}

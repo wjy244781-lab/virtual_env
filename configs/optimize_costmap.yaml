@@ -1,0 +1,35 @@
+# 由 scripts/costmap_to_scene.py 生成，重新运行会更新本文件。
+scene: ../scenes/optimize_costmap.yaml
+ros2: {cmd_vel_topic: /cmd_vel, lidar_topic: /lidar/points, imu_topic: /imu/data_raw,
+  lidar_frame_id: rslidar, imu_frame_id: rslidar}
+initial:
+  xyz: [17.819061467818024, 33.669400512049776, 0.28]
+  rpy_deg: [0, 0, 0.003605076473446039]
+motion:
+  linear: [0, 0, 0]
+  angular: [0, 0, 0]
+  max_accel: 0.0
+  max_alpha: 0.0
+lidar:
+  mount:
+    xyz: [0, 0, 0.63]
+    rpy_deg: [0, 0, 0]
+  hz: 10
+  channels: 64
+  columns: 1800
+  vertical_deg: [-25, 15]
+  range_m: [0.2, 100]
+  rolling: true
+  range_sigma: 0
+  workers: 8
+imu:
+  mount:
+    xyz: [0, 0, 0]
+    rpy_deg: [0, 0, 0]
+  hz: 200
+  gravity: [0, 0, -9.81]
+  accel_sigma: 0
+  gyro_sigma: 0
+  accel_bias: [0, 0, 0]
+  gyro_bias: [0, 0, 0]
+seed: 42

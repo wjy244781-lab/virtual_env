@@ -1,0 +1,12 @@
+*
+!CMakeLists.txt
+!main.cpp
+!run.sh
+!configs/
+!examples/
+!include/
+!scenes/
+!scripts/
+!src/
+!tests/
+**/__pycache__/

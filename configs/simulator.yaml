@@ -1,0 +1,39 @@
+# 路径相对于本文件。位置为 m，姿态为 [roll, pitch, yaw] 度，角速度为 rad/s。
+scene: ../scenes/warehouse.yaml
+
+# ./run.sh --ros2 开启通信。修改后重新启动仿真程序。
+ros2:
+  cmd_vel_topic: /cmd_vel       # 订阅 geometry_msgs/msg/Twist，机身系 m/s、rad/s
+  lidar_topic: /lidar/points    # 发布 sensor_msgs/msg/PointCloud2，频率由 lidar.hz 设置
+  imu_topic: /imu/data_raw      # 发布 sensor_msgs/msg/Imu，频率由 imu.hz 设置
+  lidar_frame_id: rslidar
+  imu_frame_id: rslidar
+
+initial:
+  xyz: [-2.0, -1.55, 0.28]
+  rpy_deg: [0, 0, 8]
+motion:
+  linear: [0, 0, 0]
+  angular: [0, 0, 0]
+  max_accel: 0.0       # 0 直接执行命令。平滑运动可试 2 m/s²
+  max_alpha: 0.0       # 0 直接执行命令。平滑转向可试 1.5 rad/s²
+lidar:
+  mount: {xyz: [0, 0, 0.63], rpy_deg: [0, 0, 0]}
+  hz: 10
+  channels: 64
+  columns: 1800
+  vertical_deg: [-25, 15]
+  # 也可用 angles_deg: [-15, -5, 0, 6, 15] 指定每一线，顺序即 ring
+  range_m: [0.2, 100]
+  rolling: true
+  range_sigma: 0
+  workers: 8
+imu:
+  mount: {xyz: [0, 0, 0], rpy_deg: [0, 0, 0]}
+  hz: 200
+  gravity: [0, 0, -9.81]
+  accel_sigma: 0
+  gyro_sigma: 0
+  accel_bias: [0, 0, 0]
+  gyro_bias: [0, 0, 0]
+seed: 42

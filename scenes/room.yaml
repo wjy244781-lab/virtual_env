@@ -1,0 +1,7 @@
+objects:
+  - {name: floor, type: box, size: [10.4, 10.4, 0.2], xyz: [0,0,-0.1]}
+  - {name: east, type: box, size: [0.2, 10, 3], xyz: [5.1,0,1.5]}
+  - {name: west, type: box, size: [0.2, 10, 3], xyz: [-5.1,0,1.5]}
+  - {name: north, type: box, size: [10.4, 0.2, 3], xyz: [0,5.1,1.5]}
+  - {name: south, type: box, size: [10.4, 0.2, 3], xyz: [0,-5.1,1.5]}
+  - {name: ceiling, type: box, size: [10.4,10.4,0.2], xyz: [0,0,3.1]}
